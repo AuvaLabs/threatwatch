@@ -40,24 +40,33 @@ def test_native_feed_urls_are_unique_and_current():
     assert "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml" in urls
     assert "https://www.volexity.com/feed/" in urls
     assert "https://www.varonis.com/blog/rss.xml" not in urls
-    assert "https://feeds.feedburner.com/TrendMicroResearch" not in urls
+    assert "https://feeds.feedburner.com/TrendMicroResearch" in urls
+    assert "https://newsroom.trendmicro.com/cyberthreat?pagetemplate=rss" not in urls
+    assert "https://cyble.com/blog/feed/" in urls
 
 
 def test_low_cadence_authoritative_feeds_have_explicit_freshness_policy():
     feeds = _native_feeds_by_url()
 
-    trend = feeds["https://newsroom.trendmicro.com/cyberthreat?pagetemplate=rss"]
+    trend = feeds["https://feeds.feedburner.com/TrendMicroResearch"]
     cert_ua = feeds["https://cert.gov.ua/api/articles/rss"]
     cert_eu = feeds["https://cert.europa.eu/publications/threat-intelligence-rss"]
     volexity = feeds["https://www.volexity.com/feed/"]
 
-    assert trend["name"] == "Trend Micro Cyberthreat News"
-    assert trend["stale_after_days"] == 45
+    assert trend["name"] == "Trend Micro Research"
+    assert trend["stale_after_days"] == 90
     assert cert_ua["name"] == "CERT-UA"
     assert cert_ua["stale_after_days"] == 90
     assert cert_eu["stale_after_days"] == 45
     assert volexity["name"] == "Volexity"
-    assert volexity["stale_after_days"] == 45
+    assert volexity["stale_after_days"] == 90
+
+
+def test_trend_micro_discovery_seed_matches_active_feed():
+    seeds = yaml.safe_load((CONFIG_DIR / "discover_sources.yaml").read_text(encoding="utf-8"))
+    seed_urls = {source["url"] for source in seeds["manual_candidates"]}
+    assert "https://feeds.feedburner.com/TrendMicroResearch" in seed_urls
+    assert "https://newsroom.trendmicro.com/cyberthreat?pagetemplate=rss" not in seed_urls
 
 
 def test_problematic_feed_endpoints_and_searches_are_replaced():

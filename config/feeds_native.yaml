@@ -153,13 +153,13 @@
 #   category: Native
 #   region: Global
 
-# Trend Micro's official cyberthreat newsroom feed replaces the dormant
-# FeedBurner research feed. Its editorial cadence is lower than daily feeds.
-- url: https://newsroom.trendmicro.com/cyberthreat?pagetemplate=rss
+# Verified 2026-12-05: the research RSS resumed publication on Dec 4.
+# Recent publication gaps of 57 and 70 days justify a 90-day policy.
+- url: https://feeds.feedburner.com/TrendMicroResearch
   category: Native
   region: Global
-  name: Trend Micro Cyberthreat News
-  stale_after_days: 45
+  name: Trend Micro Research
+  stale_after_days: 90
 
 # The DFIR Report paused 2026-10-28: valid but no publication since 2026-08-24.
 # - url: https://thedfirreport.com/feed/
@@ -340,11 +340,13 @@
   category: Native
   region: Global
 
+# Verified 2026-12-05: valid research feed with irregular publication cadence.
+# The last ten posts include multiple gaps of 53-57 days; flag gaps at 90 days.
 - url: https://www.volexity.com/feed/
   name: Volexity
   category: Native
   region: Global
-  stale_after_days: 45
+  stale_after_days: 90
 
 - url: https://therecord.media/feed
   category: Native

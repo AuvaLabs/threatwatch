@@ -2,6 +2,12 @@
 
 All notable changes to ThreatWatch are documented here.
 
+## 2026-12-05: Source reliability
+
+- Restored Trend Micro's resumed research RSS feed in both ingestion and discovery, replacing its inactive cyberthreat newsroom feed.
+- Set 90-day publication freshness policies for Trend Micro Research and Volexity based on observed publication intervals. Actual publication ages are preserved, and transport errors remain visible immediately.
+- Confirmed the existing Cyble RSS endpoint resumed serving valid articles after a temporary upstream failure.
+
 ## 2026-11-28: Research feeds and official advisories
 
 - Added Group-IB, restored Morphisec Threat Labs, labeled both as vendor research, and replaced the stale Bing APAC query.
