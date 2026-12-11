@@ -11,7 +11,7 @@ beautifulsoup4>=4.15.0
 readability-lxml>=0.8
 lxml-html-clean>=0.4.7
 python-dotenv>=1.0
-pyyaml>=6.0
+pyyaml>=6.0.4
 # Version 2.2 does not provide a release compatible with the Python 3.11
 # runtime used by CI and the production image.
 lingua-language-detector>=2.0,<2.2
